@@ -8,6 +8,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.realestate.app.config.JwtUtil;
 import com.realestate.app.dto.RegisterUserDto;
 import com.realestate.app.dto.UserDto;
 import com.realestate.app.entity.User;
@@ -44,19 +45,18 @@ public class UserServiceImpl implements UserService {
     }
     
     // LOGIN USER
+    @Autowired
+    private JwtUtil jwtUtil;
+
     @Override
     public String loginUser(String email, String password) {
-
         Optional<User> userOptional = userRepository.findByUserEmail(email);
-
         if (userOptional.isEmpty()) {
             return "User not found";
         }
-
         User user = userOptional.get();
-
         if (user.getUserPassword().equals(password)) {
-            return "Login Successful";
+            return jwtUtil.generateToken(email);
         } else {
             return "Invalid Password";
         }

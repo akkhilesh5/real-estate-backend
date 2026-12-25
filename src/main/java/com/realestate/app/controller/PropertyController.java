@@ -28,8 +28,8 @@ public class PropertyController {
     // GET ALL WITH PAGINATION
     @GetMapping("/")
     public ResponseEntity<List<PropertyDto>> getAllProperty(
-            @RequestParam(value = "pageNumber", defaultValue = "1", required = false) Integer pageNumber,
-            @RequestParam(value = "pageSize", defaultValue = "5", required = false) Integer pageSize) {
+        @RequestParam(value = "pageNumber", defaultValue = "1", required = false) Integer pageNumber,
+        @RequestParam(value = "pageSize", defaultValue = "5", required = false) Integer pageSize) {
 
         List<PropertyDto> allProperties = propertyService.getAllProperties(pageNumber, pageSize);
         return ResponseEntity.ok(allProperties);
